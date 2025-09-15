@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ProfilePictureComponent } from './profile-picture.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [ProfilePictureComponent],
+  template: `<app-profile-picture [url]="kittenUrl"></app-profile-picture>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly title = signal('myapp');
+  kittenUrl = 'https://cataas.com/cat/says/hello';
 }
